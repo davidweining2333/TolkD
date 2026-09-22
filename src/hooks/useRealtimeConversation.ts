@@ -3,6 +3,10 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import type {RealtimeProvider, RealtimeSession, RealtimeSessionSnapshot} from '../realtime/contracts';
 import type {ProviderId, Scenario} from '../types/domain';
 
+type DevSession = RealtimeSession & {
+  simulateUserTurn?: (userText?: string) => Promise<void>;
+};
+
 const INITIAL_SNAPSHOT: RealtimeSessionSnapshot = {
   status: 'idle',
   transcripts: [],
@@ -65,6 +69,15 @@ export function useRealtimeConversation(
     await sessionRef.current?.interrupt();
   }, []);
 
+  const canSimulateTurn = Boolean(
+    (sessionRef.current as DevSession | null)?.simulateUserTurn,
+  );
+
+  const simulateTurn = useCallback(async () => {
+    const session = sessionRef.current as DevSession | null;
+    await session?.simulateUserTurn?.();
+  }, []);
+
   useEffect(() => {
     return () => {
       const session = sessionRef.current;
@@ -78,5 +91,7 @@ export function useRealtimeConversation(
     start,
     stop,
     interrupt,
+    simulateTurn,
+    canSimulateTurn,
   };
 }

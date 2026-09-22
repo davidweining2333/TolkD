@@ -8,6 +8,7 @@ import {colors} from '../ui/theme';
 
 interface ScenarioScreenProps {
   providerId: ProviderId;
+  preferencesReady?: boolean;
   onChangeProvider: (providerId: ProviderId) => void;
   onOpenSettings: () => void;
   onSelectScenario: (scenario: Scenario) => void;
@@ -15,6 +16,7 @@ interface ScenarioScreenProps {
 
 export function ScenarioScreen({
   providerId,
+  preferencesReady = true,
   onChangeProvider,
   onOpenSettings,
   onSelectScenario,
@@ -79,6 +81,9 @@ export function ScenarioScreen({
       <Text style={styles.billingNote}>
         Bring your own API key. Your provider bills you directly; Tolk never includes a shared key.
       </Text>
+      {preferencesReady ? null : (
+        <Text style={styles.billingNote}>Restoring saved preferences…</Text>
+      )}
     </ScrollView>
   );
 }

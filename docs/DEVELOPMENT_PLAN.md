@@ -21,17 +21,25 @@ Build an Android-first English speaking companion with natural, interruptible re
 - [x] Add scenario prompts.
 - [x] Build the first settings and Live conversation UI.
 - [ ] Generate and verify the React Native Android native shell.
+- [x] Android shell generated: `android/` with applicationId `com.davidt.tolk`, display name Tolk.
+- [x] Debug APK builds on this machine (`:app:assembleDebug` BUILD SUCCESSFUL). New Architecture currently `false` pending keychain codegen fix.
+- [x] Install JS dependencies and keep `npm run typecheck` green on the source milestone.
+- [x] Add provider-neutral audio transport boundary and non-secret preferences repository.
+- [x] Wire BYOK resolution into conversation start (factory + mock fallback while native audio is unavailable).
 
 ## Milestone 1 — OpenAI realtime vertical slice
 
-- Capture 24 kHz mono PCM from the Android microphone.
-- Connect to the OpenAI Realtime API with the user's own key.
-- Stream microphone chunks and play response audio incrementally.
-- Display user and assistant transcript deltas.
-- Implement server VAD and barge-in.
-- Stop response playback immediately when the user interrupts.
+- [x] Scaffold OpenAI Realtime provider adapter (ephemeral secret, WebSocket session, transcript/barge-in mapping).
+- [ ] Capture 24 kHz mono PCM from the Android microphone.
+- [x] Connect path for OpenAI Realtime using the user's own key (enabled after `NATIVE_AUDIO_READY`).
+- [ ] Stream microphone chunks and play response audio incrementally.
+- [x] Display user and assistant transcript deltas (contract + mock streaming + adapter mapping).
+- [ ] Implement server VAD and barge-in on device audio.
+- [x] Stop response playback path when the user interrupts (transport cancel + mock interrupt).
 
 Success criterion: start a session, speak naturally, hear a streamed reply, and interrupt it without restarting the session.
+
+**Blocker for on-device M1:** JDK 17 + Android Studio + Android SDK are not installed on this workstation, so the React Native native shell and PCM audio path cannot be generated or verified yet.
 
 ## Milestone 2 — resilience
 
@@ -49,4 +57,4 @@ Success criterion: start a session, speak naturally, hear a streamed reply, and 
 
 ## Native toolchain prerequisite
 
-Install Node.js 20+, JDK 17, and Android Studio. Generate the React Native 0.81 Android shell using the official Community CLI, set application ID `com.davidt.tolk`, install dependencies, and run `npm run typecheck` before device testing.
+Install Node.js 20+, JDK 17, and Android SDK (Studio optional). Use **pnpm** for JS dependencies (`node-linker=hoisted`). Android shell is already in `android/` with applicationId `com.davidt.tolk`. Run `pnpm typecheck` before device testing.

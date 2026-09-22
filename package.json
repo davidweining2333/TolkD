@@ -2,6 +2,7 @@
   "name": "davidt",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@9.15.9",
   "description": "Tolk — a BYOK realtime English conversation app",
   "scripts": {
     "start": "react-native start",
@@ -14,6 +15,9 @@
     "react-native-keychain": "^10.0.0"
   },
   "devDependencies": {
+    "@react-native-community/cli": "^20.0.0",
+    "@react-native-community/cli-platform-android": "^20.0.0",
+    "@react-native-community/cli-platform-ios": "^20.0.0",
     "@react-native/babel-preset": "0.81.0",
     "@react-native/metro-config": "0.81.0",
     "@react-native/typescript-config": "0.81.0",

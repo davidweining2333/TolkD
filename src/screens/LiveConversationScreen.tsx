@@ -11,6 +11,7 @@ interface LiveConversationScreenProps {
   provider: RealtimeProvider;
   providerId: ProviderId;
   scenario: Scenario;
+  transportBanner?: string;
   onBack: () => void;
 }
 
@@ -28,9 +29,10 @@ export function LiveConversationScreen({
   provider,
   providerId,
   scenario,
+  transportBanner,
   onBack,
 }: LiveConversationScreenProps) {
-  const {status, transcripts, errorMessage, start, stop, interrupt} =
+  const {status, transcripts, errorMessage, start, stop, interrupt, simulateTurn, canSimulateTurn} =
     useRealtimeConversation(provider, providerId, scenario);
   const active = status !== 'idle' && status !== 'error';
   const providerDefinition = getProvider(providerId);
@@ -97,11 +99,19 @@ export function LiveConversationScreen({
 
       <View style={styles.developmentBanner}>
         <Text style={styles.developmentText}>
-          Development transport: UI state is mocked until the Android PCM audio shell is generated.
+          {transportBanner ??
+            'Development transport: UI state is mocked until the Android PCM audio shell is generated.'}
         </Text>
       </View>
 
       <View style={styles.controls}>
+        {canSimulateTurn && status === 'listening' ? (
+          <Pressable
+            onPress={() => void simulateTurn()}
+            style={({pressed}) => [styles.simulateButton, pressed && styles.pressed]}>
+            <Text style={styles.simulateText}>Simulate speaking turn</Text>
+          </Pressable>
+        ) : null}
         {status === 'speaking' ? (
           <Pressable onPress={() => void interrupt()} style={styles.interruptButton}>
             <Text style={styles.interruptText}>Interrupt</Text>
@@ -156,6 +166,16 @@ const styles = StyleSheet.create({
   controls: {alignItems: 'center', padding: 18},
   interruptButton: {marginBottom: 10, paddingHorizontal: 18, paddingVertical: 8},
   interruptText: {color: colors.danger, fontSize: 13, fontWeight: '800'},
+  simulateButton: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  simulateText: {color: colors.primary, fontSize: 13, fontWeight: '800'},
   mainButton: {alignItems: 'center', backgroundColor: colors.primary, borderRadius: 20, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 16, width: '100%'},
   stopButton: {backgroundColor: '#8D3C36'},
   mainButtonIcon: {color: colors.white, fontSize: 13, marginRight: 10},

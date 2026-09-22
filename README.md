@@ -29,21 +29,25 @@ The first source milestone includes:
 - BYOK settings UI and secure credential repository;
 - realtime-session contracts;
 - an OpenAI ephemeral-token bootstrap adapter;
+- an OpenAI Realtime provider adapter (WebSocket + transcript/barge-in mapping), gated by `NATIVE_AUDIO_READY`;
+- a mock realtime session with streaming transcripts and interrupt;
+- non-secret preference storage and a provider factory used when starting a conversation;
 - a Live conversation UI state machine ready for native audio transport.
+
+JS dependencies install and `npm run typecheck` pass on this workstation. JDK 17 / Android Studio / Android SDK are still required before the native shell and real microphone path can be verified.
 
 ## Local setup
 
-The current workstation does not expose Node/npm, so the official React Native native shell could not be generated yet. Once Node 20+, JDK 17, and Android Studio are available:
+Package manager: **pnpm** (`.npmrc` sets `node-linker=hoisted` so React Native autolinking and Gradle keep a flat `node_modules`).
 
 ```bash
-# Generate a temporary RN 0.81 app, then copy its android directory into this project.
-npx @react-native-community/cli@latest init TolkNative --version 0.81.0
-cp -R TolkNative/android ./android
-npm install
-npm run android
+# Windows (no interactive windows): use node + pnpm.cjs if pnpm is not on PATH
+pnpm install
+pnpm typecheck
+pnpm android
 ```
 
-Before committing the generated Android shell, change its package namespace/application ID to `com.davidt.tolk` and verify autolinking for `react-native-keychain`.
+The Android native shell lives in `android/` with applicationId `com.davidt.tolk`. JDK 17 and Android SDK are required for device builds.
 
 See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) and [docs/REALTIME_PROVIDERS.md](docs/REALTIME_PROVIDERS.md).
-# TolkD
+

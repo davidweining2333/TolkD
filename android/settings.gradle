@@ -1,0 +1,23 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+
+// Explicit Node invocation — avoids `npx`/cmd wrappers that open console windows.
+def nodeExecutable = System.getenv("MIMO_NODE") ?: "E:\\tools\\Xiaomi MiMo\\resources\\runtimes\\win32-x64\\node\\node.exe"
+def cliEntry = new File(settingsDir, "../node_modules/@react-native-community/cli/build/bin.js").absolutePath
+def projectRoot = new File(settingsDir, "..").absolutePath
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+  ex.autolinkLibrariesFromCommand(
+      [nodeExecutable, cliEntry, "config"],
+      new File(projectRoot),
+      files(
+          new File(projectRoot, "package-lock.json"),
+          new File(projectRoot, "package.json"),
+          new File(projectRoot, "react-native.config.js")
+      )
+  )
+}
+
+rootProject.name = 'Tolk'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')
